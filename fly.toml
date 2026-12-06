@@ -1,10 +1,8 @@
-# Proof-of-concept deployment. Not created yet: a new Fly app, separate from
-# ChessClinic (ricky-chess-review). Before the first deploy:
-#   fly apps create artstudio-poc
-#   fly volumes create artstudio_data --size 3 --region sjc
-#   fly secrets set ARTSTUDIO_SECRET=...   (the owner sets this)
-app = 'artstudio-poc'
-primary_region = 'sjc'
+# Proof-of-concept deployment: its own Fly app, separate from ChessClinic
+# (ricky-chess-review). Deployed from the GitHub repo; the session secret is
+# generated on first start and kept in the database on the volume.
+app = 'artstudio'
+primary_region = 'iad'
 
 [build]
   dockerfile = 'Dockerfile'

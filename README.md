@@ -44,6 +44,6 @@ cd frontend && npm install && npm run build && cd ..
 - `src/artstudio/seed.py` — 演示数据和程序生成的画
 - `frontend/` — React + Vite + TypeScript
 
-## 部署（还没有部署）
+## 部署
 
-`Dockerfile` 和 `fly.toml` 已经准备好，用的是一个**新的** Fly 应用 `artstudio-poc`，和 ChessClinic 完全分开。创建应用、存储卷和密钥的步骤写在 `fly.toml` 顶部，需要你确认后再做。
+线上地址：https://artstudio.fly.dev ，Fly 应用 `artstudio`（区域 iad，存储卷 `artstudio_data` 挂在 `/data`），和 ChessClinic 完全分开。从 GitHub 仓库部署；本地也可以运行 `fly deploy`。
