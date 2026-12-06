@@ -1,0 +1,23 @@
+[project]
+name = "artstudio"
+version = "0.1.0"
+description = "ArtStudio (ArtChess): artwork, student progress and parent share pages for art teachers — proof of concept."
+requires-python = ">=3.10"
+dependencies = ["flask>=3.0", "pillow>=10.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+artstudio = ["static/app/*", "static/app/assets/*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

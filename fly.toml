@@ -1,0 +1,25 @@
+# Proof-of-concept deployment. Not created yet: a new Fly app, separate from
+# ChessClinic (ricky-chess-review). Before the first deploy:
+#   fly apps create artstudio-poc
+#   fly volumes create artstudio_data --size 3 --region sjc
+#   fly secrets set ARTSTUDIO_SECRET=...   (the owner sets this)
+app = 'artstudio-poc'
+primary_region = 'sjc'
+
+[build]
+  dockerfile = 'Dockerfile'
+
+[[mounts]]
+  source = 'artstudio_data'
+  destination = '/data'
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = 'stop'
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = 'shared-cpu-1x'
+  memory = '512mb'
